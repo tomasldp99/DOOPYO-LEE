@@ -166,6 +166,43 @@ const motionStyles = `<style id="innovation-motion">
 .shell .cycle~.metrics>div>strong {font-size:clamp(1.815rem,2.53vw,2.53rem);color:#111;}
 .access-card h1 {font-size:2.3375rem;}
 .access-card>footer {font-size:.89375rem;}
+.shell>aside>nav:first-of-type:has(>button:nth-child(9):last-child) {
+  reading-flow:grid-rows;
+}
+.shell>aside>nav:first-of-type:has(>button:nth-child(9):last-child)>button:nth-child(3) {order:1;}
+.shell>aside>nav:first-of-type:has(>button:nth-child(9):last-child)>button:nth-child(5) {order:2;}
+.shell>aside>nav:first-of-type:has(>button:nth-child(9):last-child)>button:nth-child(2) {order:3;}
+.shell>aside>nav:first-of-type:has(>button:nth-child(9):last-child)>button:nth-child(4) {order:4;}
+.shell>aside>nav:first-of-type:has(>button:nth-child(9):last-child)>button:nth-child(8) {order:5;}
+.shell>aside>nav:first-of-type:has(>button:nth-child(9):last-child)>button:nth-child(9) {order:6;}
+.shell>aside>nav:first-of-type:has(>button:nth-child(9):last-child)>button:nth-child(6) {order:7;}
+.shell>aside>nav:first-of-type:has(>button:nth-child(9):last-child)>button:nth-child(7) {order:8;}
+.shell .cycle {
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));
+  gap:1px;
+  background:#d5e0ef;
+  border-color:#d5e0ef;
+}
+.shell .cycle>div:first-child {background:#eaf4ff;}
+.shell .cycle>button {
+  min-height:86px;
+  padding:14px 10px;
+  border:0;
+  background:#fff;
+}
+.shell .cycle>button:hover,.shell .cycle>button:focus-visible {background:#eef7ff;}
+.shell .cycle>button:focus-visible {outline:2px solid #375faf;outline-offset:-3px;}
+.shell .cycle>div b,.shell .cycle>button p b {
+  font-size:20.02px;
+  line-height:1.28;
+}
+.shell .cycle>div small,.shell .cycle>button p small,.shell .cycle>button>span {
+  font-size:15.73px;
+  line-height:1.4;
+  color:#111;
+  letter-spacing:normal;
+}
+.shell .cycle>button em {font-size:11.7px;color:#435678;}
 </style>`;
 
 export default {
