@@ -37,7 +37,7 @@ header,nav a{font-size:1.1rem}
 .site-name{font-size:2.2rem;line-height:1.2;word-break:keep-all}
 .motion{color:#111;font-size:.9625rem}
 h1{font-size:clamp(1.37445rem,3.0184vw,3.3418rem);font-weight:800}
-p{font-size:clamp(1.1rem,1.65vw,1.375rem);font-weight:500}
+p{font-size:clamp(1.1rem,1.65vw,1.375rem);font-weight:500;word-break:keep-all;overflow-wrap:normal}
 figure{background:linear-gradient(145deg,#eef8ff,#fff3dd)}
 nav a{color:#111;background:#fff6e8}
 nav a:first-child{color:#111;background:#dceeff;border-color:#6486a7}
