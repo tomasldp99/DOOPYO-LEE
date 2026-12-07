@@ -32,11 +32,11 @@ img{width:100%;height:auto;display:block;aspect-ratio:16 / 9;object-fit:contain;
 body{color:#111;background:#f8f1e6}
 .hero::before{background:radial-gradient(ellipse at 29% 35%,#aad8ff,transparent 46%),radial-gradient(ellipse at 72% 60%,#f5ddb6,transparent 49%),radial-gradient(ellipse at 37% 76%,#dbeeff,transparent 48%)}
 .hero::after{opacity:.55}
-.eyebrow{color:#111;font-size:.9625rem}
+.eyebrow{color:#111;font-size:1.25125rem}
 header,nav a{font-size:1.1rem}
 .site-name{font-size:2.2rem;line-height:1.2;word-break:keep-all}
 .motion{color:#111;font-size:.9625rem}
-h1{font-size:clamp(1.9635rem,4.312vw,4.774rem);font-weight:800}
+h1{font-size:clamp(1.37445rem,3.0184vw,3.3418rem);font-weight:800}
 p{font-size:clamp(1.1rem,1.65vw,1.375rem);font-weight:500}
 figure{background:linear-gradient(145deg,#eef8ff,#fff3dd)}
 nav a{color:#111;background:#fff6e8}
