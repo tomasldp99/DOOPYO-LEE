@@ -1,6 +1,66 @@
 import { adminSelection, landing } from "./landing.mjs";
 
 const origin = "https://innovation-maturity-insight.tomasldp.chatgpt.site";
+const memberNavigation = `<script id="innovation-member-navigation">
+(() => {
+  const menuSelector = ".admin-section-menu";
+  const attach = () => {
+    const menu = document.querySelector(menuSelector);
+    if (!menu || menu.querySelector("[data-member-menu]")) return;
+    const [dashboard, participants] = menu.querySelectorAll(":scope > button");
+    if (!dashboard || !participants) return;
+    dashboard.textContent = "관리자 대시보드";
+    participants.textContent = "회원 리스트";
+    const group = document.createElement("div");
+    group.dataset.memberMenu = "";
+    group.setAttribute("role", "group");
+    group.setAttribute("aria-label", "회원관리");
+    const approvals = document.createElement("button");
+    approvals.type = "button";
+    approvals.textContent = "회원관리";
+    approvals.addEventListener("click", () => {
+      const openApprovals = () => {
+        const tab = [...document.querySelectorAll(".admin-tabs > button")]
+          .find(button => button.textContent.trim().startsWith("가입 승인"));
+        if (!tab) return false;
+        tab.click();
+        return true;
+      };
+      if (!dashboard.classList.contains("on")) dashboard.click();
+      if (!openApprovals()) {
+        const retry = new MutationObserver(() => {
+          if (openApprovals()) retry.disconnect();
+        });
+        retry.observe(menu.parentNode, { childList:true, subtree:true });
+        setTimeout(() => retry.disconnect(), 2000);
+      }
+    });
+    group.append(approvals);
+    menu.insertBefore(group, participants);
+    const listProxy = document.createElement("button");
+    listProxy.type = "button";
+    listProxy.textContent = "회원 리스트";
+    listProxy.className = "member-list-link";
+    listProxy.addEventListener("click", () => participants.click());
+    group.append(listProxy);
+    participants.hidden = true;
+    const sync = () => {
+      const selected = participants.classList.contains("on");
+      listProxy.classList.toggle("on", selected);
+      listProxy.setAttribute("aria-pressed", String(selected));
+      const active = document.querySelector(".admin-tabs > button.on");
+      const managing = dashboard.classList.contains("on") && Boolean(active?.textContent.trim().startsWith("가입 승인"));
+      approvals.classList.toggle("on", managing);
+      approvals.setAttribute("aria-pressed", String(managing));
+    };
+    sync();
+    const stateObserver = new MutationObserver(sync);
+    stateObserver.observe(menu.parentNode, { childList:true, subtree:true, attributes:true, attributeFilter:["class"] });
+  };
+  new MutationObserver(attach).observe(document.body, { childList:true, subtree:true });
+  attach();
+})();
+</script>`;
 const homeNavigation = `<script id="innovation-brand-home">
 document.addEventListener("click", (event) => {
   const brand = event.target instanceof Element && event.target.closest(".shell > aside .brand-button");
@@ -211,6 +271,9 @@ const motionStyles = `<style id="innovation-motion">
   letter-spacing:normal;
 }
 .shell .cycle>button em {font-size:11.7px;color:#435678;}
+.admin-section-menu>button[hidden] {display:none;}
+.admin-section-menu [data-member-menu] {display:inline-flex;flex-direction:column;gap:5px;align-items:stretch;}
+.admin-section-menu [data-member-menu] .member-list-link {margin-inline-start:14px;}
 </style>`;
 
 export default {
@@ -265,6 +328,7 @@ export default {
       }).on("body", {
         element(body) {
           body.append(homeNavigation, { html: true });
+          body.append(memberNavigation, { html: true });
           if (portal === "admin") body.append(adminSelection, { html: true });
         },
       }).transform(outgoing);
