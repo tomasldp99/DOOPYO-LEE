@@ -14,7 +14,8 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;fo
 button,a{font:inherit}button{cursor:pointer}
 .motion{border:1px solid #6559a7;background:#fff;color:#29224d;padding:9px 13px;border-radius:99px;font-size:.875rem}
 .hero[data-paused]::before,.hero[data-paused]::after{animation-play-state:paused}
-.layout{width:100%;max-width:1440px;margin:auto;display:grid;grid-template-columns:.9fr 1.1fr;align-items:center;gap:clamp(26px,5vw,84px);padding-block:42px}
+.layout{width:100%;margin:auto 0;display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.55fr);align-items:center;gap:clamp(22px,4vw,72px);padding-block:42px}
+@media(min-width:781px){.hero{padding-inline-start:clamp(24px,3vw,54px)}}
 .eyebrow{color:#4b3198;font-weight:800;font-size:.875rem;letter-spacing:.04em}
 h1{font-size:clamp(2.55rem,5.6vw,6.2rem);line-height:1.08;letter-spacing:-.075em;margin:.25em 0}
 p{max-width:35ch;line-height:1.7;font-size:clamp(1rem,1.5vw,1.25rem)}
@@ -25,8 +26,8 @@ nav a{display:inline-flex;align-items:center;justify-content:center;min-height:5
 nav a:first-child{color:white;background:#352184}
 a:focus-visible,button:focus-visible{outline:3px solid #322474;outline-offset:4px}
 figure{margin:0;padding:8px;border:1px solid #fff;border-radius:26px;background:#ffffff77;box-shadow:0 26px 70px #35217940}
-img{width:100%;display:block;aspect-ratio:1.42;object-fit:cover;border-radius:19px}
-@media(max-width:780px){.layout{grid-template-columns:1fr;padding-block:34px}img{aspect-ratio:1.6}.hero{padding-inline:20px}}
+img{width:100%;height:auto;display:block;aspect-ratio:16 / 9;object-fit:contain;border-radius:19px}
+@media(max-width:780px){.layout{grid-template-columns:1fr;padding-block:34px}.hero{padding-inline:20px}}
 @media(prefers-reduced-motion:reduce){.hero::before,.hero::after{animation:none}.motion{display:none}}
 body{color:#111;background:#f8f1e6}
 .hero::before{background:radial-gradient(ellipse at 29% 35%,#aad8ff,transparent 46%),radial-gradient(ellipse at 72% 60%,#f5ddb6,transparent 49%),radial-gradient(ellipse at 37% 76%,#dbeeff,transparent 48%)}
