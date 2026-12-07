@@ -57,8 +57,46 @@ const memberNavigation = `<script id="innovation-member-navigation">
     const stateObserver = new MutationObserver(sync);
     stateObserver.observe(menu.parentNode, { childList:true, subtree:true, attributes:true, attributeFilter:["class"] });
   };
-  new MutationObserver(attach).observe(document.body, { childList:true, subtree:true });
-  attach();
+  const attachSidebar = () => {
+    const admin = [...document.querySelectorAll(".shell > aside nav > button")]
+      .find(button => [...button.childNodes].some(node => node.nodeType === 3 && node.textContent.trim() === "관리자"));
+    if (!admin || admin.parentElement.querySelector("[data-member-shortcuts]")) return;
+    const shortcuts = document.createElement("div");
+    shortcuts.dataset.memberShortcuts = "";
+    shortcuts.setAttribute("role", "group");
+    shortcuts.setAttribute("aria-label", "관리자 회원관리");
+    const open = (label) => {
+      const select = () => {
+        const target = [...document.querySelectorAll(".admin-section-menu [data-member-menu] button")]
+          .find(button => button.textContent === label);
+        if (!target) return false;
+        target.click();
+        return true;
+      };
+      if (select()) return;
+      const wait = new MutationObserver(() => {
+        attach();
+        if (select()) wait.disconnect();
+      });
+      wait.observe(document.body, { childList:true, subtree:true });
+      setTimeout(() => wait.disconnect(), 2500);
+      admin.click();
+      const manage = [...document.querySelectorAll(".admin-primary-menu button")]
+        .find(button => button.textContent === "관리자 메뉴");
+      if (manage && !manage.classList.contains("on")) manage.click();
+    };
+    for (const label of ["회원관리", "회원 리스트"]) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = label;
+      button.addEventListener("click", () => open(label));
+      shortcuts.append(button);
+    }
+    admin.after(shortcuts);
+  };
+  const refresh = () => { attach(); attachSidebar(); };
+  new MutationObserver(refresh).observe(document.body, { childList:true, subtree:true });
+  refresh();
 })();
 </script>`;
 const homeNavigation = `<script id="innovation-brand-home">
@@ -274,6 +312,8 @@ const motionStyles = `<style id="innovation-motion">
 .admin-section-menu>button[hidden] {display:none;}
 .admin-section-menu [data-member-menu] {display:inline-flex;flex-direction:column;gap:5px;align-items:stretch;}
 .admin-section-menu [data-member-menu] .member-list-link {margin-inline-start:14px;}
+.shell>aside [data-member-shortcuts] {display:grid;margin-inline-start:15px;border-inline-start:2px solid #c3d9f1;padding-inline-start:6px;}
+.shell>aside [data-member-shortcuts] button:last-child {padding-inline-start:22px;}
 </style>`;
 
 export default {
