@@ -1,3 +1,5 @@
+import { adminSelection, landing } from "./landing.mjs";
+
 const origin = "https://innovation-maturity-insight.tomasldp.chatgpt.site";
 const motionStyles = `<style id="innovation-motion">
 .access-page,.heading:has(+ .cycle) {
@@ -50,6 +52,16 @@ const motionStyles = `<style id="innovation-motion">
 export default {
   async fetch(request) {
     const incoming = new URL(request.url);
+    const portal = incoming.searchParams.get("portal");
+    if (
+      incoming.pathname === "/" && !incoming.search &&
+      (request.method === "GET" || request.method === "HEAD") &&
+      !request.headers.has("rsc")
+    ) {
+      return new Response(request.method === "HEAD" ? null : landing, {
+        headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" },
+      });
+    }
     const upstream = new URL(origin);
     upstream.pathname = incoming.pathname;
     upstream.search = incoming.search;
@@ -85,6 +97,10 @@ export default {
       return new HTMLRewriter().on("head", {
         element(head) {
           head.append(motionStyles, { html: true });
+        },
+      }).on("body", {
+        element(body) {
+          if (portal === "admin") body.append(adminSelection, { html: true });
         },
       }).transform(outgoing);
     }

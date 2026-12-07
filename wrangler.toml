@@ -3,6 +3,9 @@ main = "innovation-proxy.mjs"
 compatibility_date = "2024-11-24"
 workers_dev = false
 
+[assets]
+directory = "./landing-assets"
+
 [[routes]]
 pattern = "level.all4pm.com"
 custom_domain = true
