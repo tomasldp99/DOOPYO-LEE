@@ -18,7 +18,9 @@ button,a{font:inherit}button{cursor:pointer}
 .eyebrow{color:#4b3198;font-weight:800;font-size:.875rem;letter-spacing:.04em}
 h1{font-size:clamp(2.55rem,5.6vw,6.2rem);line-height:1.08;letter-spacing:-.075em;margin:.25em 0}
 p{max-width:35ch;line-height:1.7;font-size:clamp(1rem,1.5vw,1.25rem)}
-nav{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+header{flex-wrap:wrap}
+nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-inline-start:auto}
+@media(max-width:540px){nav{flex-basis:100%}header nav a{padding-inline:12px}}
 nav a{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 22px;border:1px solid #473399;border-radius:12px;color:#271b5b;background:white;text-decoration:none;font-weight:800}
 nav a:first-child{color:white;background:#352184}
 a:focus-visible,button:focus-visible{outline:3px solid #322474;outline-offset:4px}
@@ -32,19 +34,19 @@ body{color:#111;background:#f8f1e6}
 .eyebrow{color:#111;font-size:.9625rem}
 header,nav a{font-size:1.1rem}
 .motion{color:#111;font-size:.9625rem}
-h1{font-size:clamp(2.805rem,6.16vw,6.82rem);font-weight:800}
+h1{font-size:clamp(1.9635rem,4.312vw,4.774rem);font-weight:800}
 p{font-size:clamp(1.1rem,1.65vw,1.375rem);font-weight:500}
 figure{background:linear-gradient(145deg,#eef8ff,#fff3dd)}
 nav a{color:#111;background:#fff6e8}
 nav a:first-child{color:#111;background:#dceeff;border-color:#6486a7}
 </style></head>
 <body><main class="hero">
-<header><span>이노베이션 인사이트</span><button class="motion" type="button" aria-pressed="false" hidden>배경 움직임 멈추기</button></header>
+<header><span>이노베이션 인사이트</span><button class="motion" type="button" aria-pressed="false" hidden>배경 움직임 멈추기</button>
+<nav aria-label="로그인 유형"><a href="/?portal=participant">참가자 로그인</a><a href="/?portal=admin">관리자 로그인</a></nav></header>
 <div class="layout"><div>
 <div class="eyebrow">ISO 56000 시리즈 기반</div>
 <h1>혁신경영<br>성숙도 진단</h1>
 <p>조직의 혁신역량이 지금 어느 단계인지 살펴보고, 다음 개선 과제를 찾으세요.</p>
-<nav aria-label="로그인 유형"><a href="/?portal=participant">참가자 로그인</a><a href="/?portal=admin">관리자 로그인</a></nav>
 </div><figure><img src="/innovation-team.png" alt="회의실에서 혁신 과제를 함께 논의하는 네 명의 동료" width="1672" height="941" fetchpriority="high"></figure></div>
 </main><script>
 if(location.hash) history.replaceState(null, '', location.pathname + location.search);
