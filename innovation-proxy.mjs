@@ -1,6 +1,15 @@
 import { adminSelection, landing } from "./landing.mjs";
 
 const origin = "https://innovation-maturity-insight.tomasldp.chatgpt.site";
+const homeNavigation = `<script id="innovation-brand-home">
+document.addEventListener("click", (event) => {
+  const brand = event.target instanceof Element && event.target.closest(".shell > aside .brand-button");
+  if (!brand) return;
+  event.preventDefault();
+  event.stopPropagation();
+  window.location.assign("/");
+}, true);
+</script>`;
 const motionStyles = `<style id="innovation-motion">
 .access-page,.heading:has(+ .cycle) {
   position:relative;
@@ -210,6 +219,7 @@ export default {
         },
       }).on("body", {
         element(body) {
+          body.append(homeNavigation, { html: true });
           if (portal === "admin") body.append(adminSelection, { html: true });
         },
       }).transform(outgoing);
