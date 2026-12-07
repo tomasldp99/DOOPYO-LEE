@@ -85,7 +85,9 @@ const motionStyles = `<style id="innovation-motion">
   color:#151d43;
   font-size:clamp(1.85rem,3vw,3.25rem);
   line-height:1.14;
-  text-wrap:balance;
+  word-break:keep-all;
+  overflow-wrap:normal;
+  text-wrap:wrap;
 }
 .heading:has(+ .cycle) p { color:#253253;font-size:1rem;max-width:37ch; }
 .heading:has(+ .cycle) .fresh { justify-self:start;background:#fff;color:#106449; }
