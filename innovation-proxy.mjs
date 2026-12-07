@@ -115,6 +115,48 @@ const motionStyles = `<style id="innovation-motion">
   .access-page::before,.heading:has(+ .cycle)::before,
   .access-page::after,.heading:has(+ .cycle)::after { animation:none; }
 }
+.shell,.access-page {color:#111;}
+.shell>aside,.shell main>header {
+  background:linear-gradient(115deg,#eef7ff,#fbf4e9);
+}
+.shell>main,.shell>main:has(.cycle) {
+  background:radial-gradient(ellipse at 10% 0,#dceeff,transparent 58%),#f8f1e6;
+}
+.heading:has(+ .cycle),.access-page {background:#edf6ff;}
+.heading:has(+ .cycle)::before,.access-page::before {
+  background:radial-gradient(ellipse at 25% 28%,#a9d6ff,transparent 52%),
+    radial-gradient(ellipse at 70% 60%,#f6dfbc,transparent 56%);
+}
+.shell .panel,.shell .cycle,.shell .cycle>div:first-child,.shell .cycle>button,
+.shell .metrics>div,.access-page .access-card {
+  background:linear-gradient(140deg,#f2f8ff,#fff8ed);
+}
+.shell .cycle>button:hover,.shell aside nav button.on {
+  background:linear-gradient(125deg,#d9ecff,#f5e8d2);
+}
+.shell .cycle~.metrics>div:nth-child(even) {background:linear-gradient(145deg,#fff4e3,#eef7ff);}
+.shell :is(h1,h2,h3,p,label,small,.nav-title,.metrics span,.metrics strong,.radar .label),
+.shell aside nav button,.shell main>header span,.access-card :is(h1,p,label,small,footer) {
+  color:#111;
+}
+.shell :is(h1,h2,h3),.access-card h1 {font-weight:800;}
+.shell :is(p,label,small),.access-card :is(p,footer) {font-weight:500;}
+.shell aside nav button,.register-card label,.register-card .text-link {font-size:15.4px;}
+.shell main>header,.shell .cycle>button p b,.shell .metrics span {font-size:15.4px;}
+.shell .cycle>div b,.shell .alert b,.shell .dims b {font-size:15.4px;}
+.shell .cycle>button p small,.shell .cycle>button>span,.shell .panel-title small {font-size:12.1px;}
+.shell .metrics>div>small,.shell .metrics>div>em,.shell .metrics>div>button,
+.shell .radar .label,.shell .alert p,.shell .dims span {font-size:13.2px;}
+.shell .heading h1 {font-size:2.3375rem;}
+.shell .heading:has(+ .cycle) h1 {font-size:clamp(2.035rem,3.3vw,3.575rem);}
+.shell .heading p,.access-card>p,.register-card input {font-size:1.1rem;}
+.shell .content :is(.panel-title h2,.source h2,.question h2) {font-size:1.2375rem;}
+.shell .content :is(.source p,.question p,.report-card p,.memory-grid p,.plan-card p) {font-size:.89375rem;}
+.shell .content :is(.panel-title button,.panel-title select,.filters button,.scale button),
+.shell main>header :is(.primary,.logout),.access-card .role-switch button {font-size:.9625rem;}
+.shell .cycle~.metrics>div>strong {font-size:clamp(1.815rem,2.53vw,2.53rem);color:#111;}
+.access-card h1 {font-size:2.3375rem;}
+.access-card>footer {font-size:.89375rem;}
 </style>`;
 
 export default {

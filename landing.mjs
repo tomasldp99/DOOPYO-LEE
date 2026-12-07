@@ -26,6 +26,17 @@ figure{margin:0;padding:8px;border:1px solid #fff;border-radius:26px;background:
 img{width:100%;display:block;aspect-ratio:1.42;object-fit:cover;border-radius:19px}
 @media(max-width:780px){.layout{grid-template-columns:1fr;padding-block:34px}img{aspect-ratio:1.6}.hero{padding-inline:20px}}
 @media(prefers-reduced-motion:reduce){.hero::before,.hero::after{animation:none}.motion{display:none}}
+body{color:#111;background:#f8f1e6}
+.hero::before{background:radial-gradient(ellipse at 29% 35%,#aad8ff,transparent 46%),radial-gradient(ellipse at 72% 60%,#f5ddb6,transparent 49%),radial-gradient(ellipse at 37% 76%,#dbeeff,transparent 48%)}
+.hero::after{opacity:.55}
+.eyebrow{color:#111;font-size:.9625rem}
+header,nav a{font-size:1.1rem}
+.motion{color:#111;font-size:.9625rem}
+h1{font-size:clamp(2.805rem,6.16vw,6.82rem);font-weight:800}
+p{font-size:clamp(1.1rem,1.65vw,1.375rem);font-weight:500}
+figure{background:linear-gradient(145deg,#eef8ff,#fff3dd)}
+nav a{color:#111;background:#fff6e8}
+nav a:first-child{color:#111;background:#dceeff;border-color:#6486a7}
 </style></head>
 <body><main class="hero">
 <header><span>이노베이션 인사이트</span><button class="motion" type="button" aria-pressed="false" hidden>배경 움직임 멈추기</button></header>
