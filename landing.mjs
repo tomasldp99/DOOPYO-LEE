@@ -36,7 +36,7 @@ img{width:100%;display:block;aspect-ratio:1.42;object-fit:cover;border-radius:19
 <nav aria-label="로그인 유형"><a href="/?portal=participant">참가자 로그인</a><a href="/?portal=admin">관리자 로그인</a></nav>
 </div><figure><img src="/innovation-team.png" alt="회의실에서 혁신 과제를 함께 논의하는 네 명의 동료" width="1672" height="941" fetchpriority="high"></figure></div>
 </main><script>
-if(location.hash) location.replace('/?portal=participant'+location.hash);
+if(location.hash) history.replaceState(null, '', location.pathname + location.search);
 const button=document.querySelector('.motion');
 button.hidden=false;
 button.onclick=()=>{
